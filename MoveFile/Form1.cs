@@ -38,6 +38,7 @@ namespace MoveFile
             list.Add("E:\\tdDownloadAdmin");
             list.Add("E:\\dlA");
             list.Add("F:\\迅雷下载");
+            list.Add("G:\\xunleixiazai");
             //list.Add("E:\\utorrentDownload");
             //list.Add("E:\\utorrentRemote");
             tdDownloadList.AddRange(list);
@@ -45,6 +46,7 @@ namespace MoveFile
             tdDownloadList.Add("d:\\abcd");
             tdDownloadList.Add("f:\\abcd");
             tdDownloadList.Add("G:\\121\\20220120");
+            tdDownloadList.Add("G:\\abcd");
 
         }
 
@@ -191,7 +193,12 @@ namespace MoveFile
         {
             foreach (string path in singleFileList)
             {
-                string newPath = path[0] + ":\\abcd\\finish\\" + Path.GetFileName(path);
+                string targetDir = path[0] + ":\\abcd\\finish\\";
+                if (!Directory.Exists(targetDir))
+                {
+                    Directory.CreateDirectory(targetDir);
+                }
+                string newPath = targetDir + Path.GetFileName(path);
                 try
                 {
                     File.Move(path, newPath);
@@ -206,7 +213,7 @@ namespace MoveFile
                         prefix += rand.Next();
                         string fileName = Path.GetFileName(newPath);
                         fileName = rand.Next() + "_" + fileName;
-                        newPath = path[0] + ":\\abcd\\finish\\" + fileName;
+                        newPath = targetDir + fileName;
                         File.Move(path, newPath);
                     }
                     else
@@ -215,10 +222,15 @@ namespace MoveFile
             }
             foreach (MyFileInfo myfileInfo in moveList)
             {
+                string folder = myfileInfo.Path;
+                string targetDir = folder[0] + ":\\abcd\\finish\\";
+                if (!Directory.Exists(targetDir))
+                {
+                    Directory.CreateDirectory(targetDir);
+                }
                 string newDir = "";
                 bool hasTorrent = false;
                 string torrentName = "";
-                string folder = myfileInfo.Path;
                 DirectoryInfo TheFolder = new DirectoryInfo(folder);
                 foreach (FileInfo file in TheFolder.GetFiles())
                 {
@@ -229,9 +241,9 @@ namespace MoveFile
                     }
                 }
                 if (hasTorrent)
-                    newDir = folder[0] + ":\\abcd\\finish\\" + torrentName;
+                    newDir = targetDir + torrentName;
                 else
-                    newDir = folder[0] + ":\\abcd\\finish\\" + new DirectoryInfo(folder).Name;
+                    newDir = targetDir + new DirectoryInfo(folder).Name;
                 try
                 {
 
@@ -249,7 +261,7 @@ namespace MoveFile
 
                         dirName = prefix + "_" + dirName;
 
-                        dirName = Path.Combine(folder[0] + ":\\abcd\\finish\\", dirName);
+                        dirName = Path.Combine(targetDir, dirName);
                         Directory.Move(folder, dirName);
                     } else
                         MessageBox.Show("old:" + folder + "       new:" + newDir + "     " + e.Message);
@@ -259,7 +271,12 @@ namespace MoveFile
             foreach (MyFileInfo myfileInfo in moveList1)
             {
                 string folder = myfileInfo.Path;
-                string newDir = folder[0] + ":\\abcd\\muti-torrents\\" + new DirectoryInfo(folder).Name;
+                string targetDir = folder[0] + ":\\abcd\\muti-torrents\\";
+                if (!Directory.Exists(targetDir))
+                {
+                    Directory.CreateDirectory(targetDir);
+                }
+                string newDir = targetDir + new DirectoryInfo(folder).Name;
                 try
                 {
 
@@ -315,9 +332,14 @@ namespace MoveFile
 
 
             }
+            string picDir = "d:\\abcd\\pic";
+            if (!Directory.Exists(picDir))
+            {
+                Directory.CreateDirectory(picDir);
+            }
             foreach (DirectoryInfo info in moveList)
             {
-                Directory.Move(info.FullName, Path.Combine("d:\\abcd\\pic", info.ToString()).ToString());
+                Directory.Move(info.FullName, Path.Combine(picDir, info.ToString()).ToString());
             }
 
 
